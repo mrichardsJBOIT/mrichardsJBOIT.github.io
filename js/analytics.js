@@ -26,7 +26,7 @@
     if (result.referrer) result.referrer = cleanUrl(result.referrer, false);
     return result;
   };
-  var events = ['navigation_click', 'cta_click', 'outbound_click', 'email_click', 'phone_click', 'download_click', 'checkout_click', 'form_start', 'form_validation_error', 'form_submit_attempt', 'form_submit_success', 'form_submit_error', 'readiness_complete', 'readiness_print', 'readiness_discuss', 'scroll_depth', 'gallery_open'];
+  var events = ['navigation_click', 'cta_click', 'outbound_click', 'email_click', 'phone_click', 'download_click', 'checkout_click', 'form_start', 'form_validation_error', 'form_submit_attempt', 'form_submit_success', 'form_submit_error', 'readiness_complete', 'readiness_print', 'readiness_discuss', 'scroll_depth', 'gallery_open', 'calculator_start', 'calculator_mode_change', 'calculator_filter_change', 'calculator_filters_reset', 'calculator_details_open', 'calculator_pricing_open', 'calculator_assumptions_change', 'calculator_source_click', 'calculator_enquiry_click', 'calculator_empty_results'];
   function track(name, data) {
     if (production.indexOf(window.location.hostname) < 0 || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || events.indexOf(name) < 0) return;
     var safe = { page: window.location.pathname };
@@ -34,6 +34,15 @@
       var value = data && data[key];
       if (typeof value === 'number' && Number.isFinite(value)) safe[key] = value;
       else if (typeof value === 'string' && /^[a-z0-9_./:-]{1,100}$/i.test(value)) safe[key] = value;
+    });
+    // Calculator context is fixed UI metadata, never entered values or selected labels.
+    var calculatorContext = {
+      mode: ['runtime', 'api'],
+      control: ['model', 'size', 'provider', 'ownership', 'sovereign', 'supplier'],
+      section: ['hosting', 'wallet', 'tokens', 'details', 'directory', 'reference']
+    };
+    if (name.indexOf('calculator_') === 0) Object.keys(calculatorContext).forEach(function (key) {
+      if (data && calculatorContext[key].indexOf(data[key]) >= 0) safe[key] = data[key];
     });
     try {
       var pending = window.umami && window.umami.track(name, safe);
