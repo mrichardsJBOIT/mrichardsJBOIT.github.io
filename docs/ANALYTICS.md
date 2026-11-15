@@ -82,3 +82,10 @@ Revert only the analytics release files/hunks; never reset unrelated work in a d
 - Run `node --test tests/*.test.cjs`.
 - Existing GoatCounter remains intact; the privacy page distinguishes it from Umami. DNT/GPC protections described for Umami do not control the independent GoatCounter script.
 - Publication approved by Mark; release verification is recorded below.
+
+## Published release — 2026-11-15
+
+- Analytics-only commit: `d9689c1`. GitHub Pages reports commit built; live primary pages and tracker asset verified.
+- Real Chrome loaded the public privacy page and received an accepted collector response. Zenbook authenticated stats read back one new pageview per website during the verification window. GPC suppressed all Umami beacon requests on the public homepage; no page JavaScript errors were observed.
+- Public privacy pages were visually inspected. No enquiry, payment or synthetic production custom event was submitted.
+- Evidence: `~/Development/runs/umami-analytics-2026-11-15/` on the M4: browser results/screenshots, live page/asset checks, pre-analytics baseline comparison, and previous Cloudflare deployment information.
