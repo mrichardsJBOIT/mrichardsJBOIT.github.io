@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-AU" data-brand="gr8ful">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare the cost of running AI models on Australian infrastructure, from a minute of runtime to a full month.">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>Australian AI Compute Calculator | Gr8ful Dev</title>
+  <link rel="icon" type="image/svg+xml" href="gr8ful-logo.png">
+  <script src="branding.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="branding.css">
+  <script src="catalogue.js" defer></script>
+  <script src="calculator.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12M15 9v12M3 15h18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h3m4 0h9M4 17h9m4 0h3"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" data-brand-home href="https://www.gr8ful.dev/" aria-label="Gr8ful Dev home"><img src="gr8ful-logo.png" alt="" width="40" height="40"><span class="brand-copy"><span class="brand-name">Gr8ful Dev</span><span class="brand-subtitle">Mark Richards · software engineer</span></span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-active" href="#calculator">Calculator</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> AUSTRALIAN INFRASTRUCTURE ONLY</div>
+        <h1 id="title">Australian AI<br>Compute Calculator<span>.</span></h1>
+        <p data-brand-description>Compare Australian AI hosting and model API costs, and estimate a customer price for your next AI workflow.</p>
+        <a class="directory-link" href="#providers">Browse the Australian provider directory <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="australia.svg" alt="" width="495" height="265">
+      </div>
+    </section>
+
+    <section id="calculator" class="wrap calculator" aria-labelledby="compare-title">
+      <div class="mode-bar" role="group" aria-label="Comparison type">
+        <button type="button" id="runtime-mode" aria-controls="runtime-comparison" aria-pressed="true">Runtime hosting</button>
+        <button type="button" id="model-apis" aria-controls="api-comparison" aria-pressed="false">Model APIs</button>
+      </div>
+      <div class="filter-card">
+        <div class="filter-body">
+          <div class="filter-heading">
+            <div class="filter-title"><span class="icon-box"><svg class="icon"><use href="#i-sliders"/></svg></span><h2 id="compare-title">Choose a model and provider</h2></div>
+            <button class="text-button" type="reset" form="filters">Reset filters</button>
+          </div>
+          <form id="filters">
+            <div class="field"><label for="model">Model</label><select name="model" id="model"><option value="">All models</option></select><svg class="icon"><use href="#i-chevron"/></svg></div>
+            <div class="field"><label for="size">Model size</label><select name="size" id="size"><option value="">Choose size</option></select><svg class="icon"><use href="#i-chevron"/></svg></div>
+            <div class="field"><label for="provider">Provider</label><select name="provider" id="provider"><option value="">All providers</option></select><svg class="icon"><use href="#i-chevron"/></svg></div>
+            <div class="field"><label for="ownership">Ownership</label><select name="ownership" id="ownership"><option value="">Any ownership</option><option value="au">Australian owned / controlled</option><option value="foreign">Foreign owned</option><option value="pending">Ownership unverified</option></select><svg class="icon"><use href="#i-chevron"/></svg></div>
+          </form>
+        </div>
+        <div class="sovereign-strip">
+          <svg class="icon sovereign-icon"><use href="#i-shield"/></svg>
+          <div><label for="sovereign">Sovereign Australian only</label><p id="sovereign-description">Australian hosted and Australian owned or controlled.</p></div>
+          <input class="switch" id="sovereign" type="checkbox" role="switch" form="filters" aria-describedby="sovereign-description">
+        </div>
+      </div>
+
+      <div id="runtime-comparison">
+        <div class="results-header">
+          <div class="results-title"><h2 id="results-title">Runtime comparison</h2><span id="result-count" class="count" role="status"></span></div>
+          <div class="currency"><span>AUD</span> Excludes GST</div>
+        </div>
+
+        <div class="rate-notice" id="rate-notice">
+          <svg class="icon"><use href="#i-info"/></svg>
+          <p><strong>Publisher checkpoints.</strong> Choose a model and size to find the lowest-priced listed plan per provider that clears the memory estimate. Reserved runtime figures are prorated for comparison.</p>
+          <a id="hosting-pricing-link" href="#runtime-pricing">Price a deployment <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <p class="scroll-hint" id="scroll-hint">Scroll across to see all seven runtime prices <span aria-hidden="true">→</span></p>
+        <div id="table-region" class="table-region" tabindex="0" role="region" aria-labelledby="results-title">
+          <table aria-describedby="rate-notice">
+            <caption class="sr-only">Australian hosting estimates for the selected model in Australian dollars</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th><th scope="col">Size</th><th scope="col">Provider</th><th scope="col">Ownership</th><th scope="col">Location</th><th scope="col">Billing type</th>
+                <th class="numeric" scope="col">/ min</th><th class="numeric" scope="col">/ hour</th><th class="numeric" scope="col">/ day</th><th class="numeric" scope="col">5 days</th><th class="numeric" scope="col">7 days</th><th class="numeric" scope="col">20 days</th><th class="numeric month" scope="col">30 days <small>/ mo.</small></th>
+              </tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+        </div>
+        <section class="pricing-panel" id="runtime-pricing" aria-labelledby="runtime-pricing-title">
+          <div class="pricing-heading"><div class="section-kicker" data-brand-pricing>YOUR SERVICE PRICING</div><h3 id="runtime-pricing-title">What could we charge for hosting?</h3><p>Model one hosted deployment over a 30-day month. Use the selected plan’s cost or enter a supplier quote. Include support, storage, traffic and other operating costs. All amounts exclude GST.</p></div>
+          <div class="pricing-inputs" id="hosting-assumptions">
+            <div class="field"><label for="quote-provider">Supplier</label><select id="quote-provider"></select><svg class="icon"><use href="#i-chevron"/></svg></div>
+            <div class="field"><label for="hosting-cost">Supplier cost (A$/mo)</label><input id="hosting-cost" type="number" min="0.01" step="any" inputmode="decimal" placeholder="Enter quote" required></div>
+            <div class="field"><label for="hosting-overhead">Operations (A$/mo)</label><input id="hosting-overhead" type="number" min="0" step="any" inputmode="decimal" value="0" required></div>
+            <div class="field"><label for="hosting-utilisation">Billable capacity (%)</label><input id="hosting-utilisation" type="number" min="1" max="100" step="any" inputmode="decimal" value="100" required></div>
+            <div class="field"><label for="hosting-margin">Target margin (%)</label><input id="hosting-margin" type="number" min="0" max="99" step="any" inputmode="decimal" value="30" required></div>
+          </div>
+          <dl class="pricing-results" id="hosting-estimate" aria-live="polite"></dl>
+          <p class="pricing-note" id="hosting-plan-note"></p>
+        </section>
+      </div>
+      <section id="api-comparison" aria-labelledby="api-title" hidden>
+        <div class="results-header">
+          <div class="results-title"><h2 id="api-title">Model API costs</h2><span id="api-count" class="count" role="status"></span></div>
+          <div class="currency"><span>USD / AUD</span> Excludes tax</div>
+        </div>
+        <div class="rate-notice" id="api-notice">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <p><strong>Australian inference only.</strong> Bedrock’s AU Geo profiles and eligible Foundry Regional Standard deployments qualify. Foundry offers Claude with Global Standard or US Data Zone routing. <a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models-hosting-comparison">Microsoft’s Claude hosting options</a></p>
+        </div>
+        <div class="token-controls" id="token-controls">
+          <div><h3>Estimate by usage</h3><p>Enter totals in millions. Estimates cover standard, uncached tokens. Claude AU Geo rates are indicative.</p></div>
+          <div class="field"><label for="input-tokens">Input tokens (millions)</label><input id="input-tokens" type="number" value="1" min="0" max="1000000" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="output-tokens">Output tokens (millions)</label><input id="output-tokens" type="number" value="0.25" min="0" max="1000000" step="any" inputmode="decimal"></div>
+        </div>
+        <details class="pricing-panel api-assumptions" id="prepaid-pricing" open>
+          <summary><span class="section-kicker" data-brand-pricing>YOUR SERVICE PRICING</span><strong>Prepaid API credit</strong></summary>
+          <p>Price the token bundle above for a customer. All inputs are editable scenarios. FX is an assumption and the top-up is in AUD, ex GST.</p>
+          <div class="pricing-inputs" id="wallet-assumptions">
+            <div class="field"><label for="wallet-fx">AUD per US$1</label><input id="wallet-fx" type="number" min="0.01" max="100" step="any" inputmode="decimal" value="1.50" required></div>
+            <div class="field"><label for="wallet-overhead">Operating cost / top-up (A$)</label><input id="wallet-overhead" type="number" min="0" step="any" inputmode="decimal" value="0" required></div>
+            <div class="field"><label for="wallet-fee">Payment fee (%)</label><input id="wallet-fee" type="number" min="0" max="99" step="any" inputmode="decimal" value="0" required></div>
+            <div class="field"><label for="wallet-margin">Target margin (%)</label><input id="wallet-margin" type="number" min="0" max="99" step="any" inputmode="decimal" value="30" required></div>
+          </div>
+          <p class="pricing-note" id="wallet-note">Top-up = (upstream AUD cost + operating cost) ÷ (1 − target margin − payment fee). This estimates prepaid usage inside your application. Some provider terms restrict resale and general-purpose pass-through access. Check the terms for the model and product. <a href="https://aws.amazon.com/legal/bedrock/third-party-models/">Bedrock model terms</a></p>
+        </details>
+        <p class="scroll-hint" id="api-scroll-hint">Scroll across for token rates and the customer top-up <span aria-hidden="true">→</span></p>
+        <div id="api-table-region" class="table-region" tabindex="0" role="region" aria-labelledby="api-title">
+          <table class="api-table" aria-describedby="token-controls">
+            <caption class="sr-only">Australian model API pricing in US dollars</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Provider</th><th scope="col">Ownership</th><th scope="col">Inference location</th><th scope="col">Billing type</th><th scope="col" class="numeric">Input / 1M</th><th scope="col" class="numeric">Output / 1M</th><th scope="col" class="numeric">Upstream cost</th><th scope="col" class="numeric month">Customer top-up</th></tr></thead>
+            <tbody id="api-results"></tbody>
+          </table>
+        </div>
+      </section>
+      <div id="empty" class="empty" hidden><span class="icon-box"><svg class="icon"><use href="#i-sliders"/></svg></span><h3>No matching configurations</h3><p>Try a different filter combination or start with all options.</p><button type="reset" form="filters" class="solid-button">Reset filters</button></div>
+      <noscript><p class="empty">Enable JavaScript to filter the catalogue and calculate hosting and API costs.</p></noscript>
+      <div class="table-foot" id="runtime-foot"><span><span class="sample-dot"></span> Indicative sizing with publisher-issued weights</span><span>Open a model row for terms and sources.</span></div>
+    </section>
+
+    <section id="methodology" class="wrap information" aria-labelledby="method-title">
+      <div class="section-kicker">READING THE MATRIX</div>
+      <h2 id="method-title">How we compare costs</h2>
+      <div class="info-grid">
+        <article class="info-card"><span class="icon-box"><svg class="icon"><use href="#i-clock"/></svg></span><h3>Runtime and commitments</h3><p>We screen listed plans against the publisher’s stock checkpoint, including native precision where published, with memory headroom. We use 24-hour days and a 30-day month. Pricing follows the plan, so two models can cost the same. Confirm throughput and capacity before ordering.</p></article>
+        <article class="info-card"><span class="icon-box"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Hosted and sovereign</h3><p>Every row refers to an Australian deployment. A sovereign label also requires evidence of Australian ownership or control. Providers with unverified ownership are excluded when the sovereign filter is on.</p></article>
+        <article class="info-card"><span class="icon-box"><svg class="icon"><use href="#i-doc"/></svg></span><h3>What a quote covers</h3><p>Quote required means we don’t have a verified price for the specific model setup. Confirm model fit, availability, minimum term, deployment costs and residency conditions with the provider.</p></article>
+      </div>
+      <div id="sources" class="sources-card">
+        <div><div class="section-kicker">CATALOGUE NOTES</div><h3>Sources and freshness</h3><p>Catalogue sources reviewed <time datetime="2026-11-10">10 November 2026</time>. Open a row for its pricing source. The directory links to infrastructure and ownership evidence. Live rates and model availability require provider confirmation.</p></div>
+        <a class="directory-link" href="#providers">See provider sources <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section id="providers" class="wrap information provider-section" aria-labelledby="provider-title">
+      <div class="section-kicker">AUSTRALIAN HOSTING DIRECTORY</div>
+      <h2 id="provider-title">More ways to run AI in Australia</h2>
+      <p class="directory-intro">These providers document Australian AI compute or inference. The directory includes services that need a custom quote or use a different billing unit. Check the specific region, model and capacity with each provider.</p>
+      <ul id="provider-list" class="provider-list"></ul>
+      <article class="api-card">
+        <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <div>
+          <h3>Pay for requests with an Australian-hosted API</h3>
+          <p>For intermittent automations, you can call a hosted model without reserving a server. These services meter usage by tokens. Compare selected API costs separately from reserved or on-demand runtime.</p>
+          <ul class="source-list">
+            <li><a href="#model-apis">Compare model APIs <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="https://docs.resetdata.ai/get-started/introduction/">ResetData API <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="https://xinference.co/#pricing">Xinference API pricing <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+    <section class="wrap enquiry-banner" aria-labelledby="enquiry-title"><div><h2 id="enquiry-title">Turn the numbers into a working plan.</h2><p>Discuss your workload, data requirements and budget, and work out which Australian AI option fits.</p></div><a data-brand-contact href="https://www.gr8ful.dev/contact"><span>Talk to Mark</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" data-brand-home href="https://www.gr8ful.dev/" aria-label="Gr8ful Dev home"><img src="gr8ful-logo.png" alt="" width="40" height="40"><span class="brand-copy"><span class="brand-name">Gr8ful Dev</span><span class="brand-subtitle">Mark Richards · software engineer</span></span></a><span>Australian AI Compute Calculator</span><a class="contact" data-brand-contact href="https://www.gr8ful.dev/contact"><span>Talk to Mark</span> <svg class="icon"><use href="#i-arrow"/></svg></a></div></footer>
+
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="dialog-shell">
+      <div class="dialog-top"><span class="section-kicker">CONFIGURATION DETAILS</span><form method="dialog"><button class="close-button" aria-label="Close details" autofocus><svg class="icon"><use href="#i-close"/></svg></button></form></div>
+      <div id="detail-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>
