@@ -64,3 +64,5 @@ html[data-brand="gr8ful"] .calculator-page {
 .calculator-page .hero p { font-size: 1rem; }
 
 .calculator-page main { width: 100%; max-width: none; margin: 0; }
+/* Match the personal site's display scale, including its loaded Fraunces metrics. */
+.calculator-page .hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.7rem); }
