@@ -33,4 +33,12 @@
 
   <!-- Existing independent GoatCounter analytics retained. -->
   <script data-goatcounter="https://gr8ful-dev.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  {% if page.calculator %}
+  <link rel="stylesheet" href="/ai-calculator/styles.css">
+  <link rel="stylesheet" href="/ai-calculator/branding.css">
+  <script src="/ai-calculator/branding.js"></script>
+  <script defer src="/ai-calculator/catalogue.js"></script>
+  <script defer src="/ai-calculator/calculator.js"></script>
+  <script defer src="/ai-calculator/analytics.js"></script>
+  {% endif %}
 </head>

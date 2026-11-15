@@ -1,26 +1,10 @@
-<!doctype html>
-<html lang="en-AU" data-brand="gr8ful">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare the cost of running AI models on Australian infrastructure, from a minute of runtime to a full month.">
-  <meta name="theme-color" content="#f7f8f5">
-  <title>Australian AI Compute Calculator | Gr8ful Dev</title>
-  <link rel="icon" type="image/svg+xml" href="gr8ful-logo.png">
-  <script src="branding.js"></script>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="branding.css">
-  <!-- Shared privacy guard must load before the public Umami tracker. -->
-  <script src="/js/analytics.js" defer></script>
-  <script src="https://umi.trsolutions.dev/script.js" defer
-    data-website-id="0320ae5e-999d-4c4a-a9ec-afd85ae75951" data-domains="gr8ful.dev,www.gr8ful.dev"
-    data-do-not-track="true" data-exclude-hash="true" data-performance="true"
-    data-before-send="siteAnalyticsBeforeSend"></script>
-  <script src="catalogue.js" defer></script>
-  <script src="calculator.js" defer></script>
-  <script src="analytics.js" defer></script>
-</head>
-<body>
+---
+layout: calculator
+title: Australian AI Compute Calculator
+description: Compare Australian AI hosting and model API costs, and estimate a customer price for your next AI workflow.
+calculator: true
+---
+
   <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12M15 9v12M3 15h18"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
@@ -36,16 +20,7 @@
   </svg>
 
   <a class="skip-link" href="#calculator">Skip to calculator</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" data-brand-home href="https://www.gr8ful.dev/" aria-label="Gr8ful Dev home"><img src="gr8ful-logo.png" alt="" width="40" height="40"><span class="brand-copy"><span class="brand-name">Gr8ful Dev</span><span class="brand-subtitle">Mark Richards · software engineer</span></span></a>
-      <nav aria-label="Main navigation">
-        <a class="nav-active" href="#calculator">Calculator</a>
-        <a href="#methodology">Methodology</a>
-        <a href="#sources">Sources</a>
-      </nav>
-    </div>
-  </header>
+  <nav class="calculator-sections wrap" aria-label="Calculator sections"><a href="#calculator">Compare costs</a><a href="#methodology">Methodology</a><a href="#sources">Sources</a></nav>
 
   <main>
     <section class="hero wrap" aria-labelledby="title">
@@ -197,7 +172,7 @@
     <section class="wrap enquiry-banner" aria-labelledby="enquiry-title"><div><h2 id="enquiry-title">Turn the numbers into a working plan.</h2><p>Discuss your workload, data requirements and budget, and work out which Australian AI option fits.</p></div><a data-brand-contact href="https://www.gr8ful.dev/contact"><span>Talk to Mark</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></section>
   </main>
 
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" data-brand-home href="https://www.gr8ful.dev/" aria-label="Gr8ful Dev home"><img src="gr8ful-logo.png" alt="" width="40" height="40"><span class="brand-copy"><span class="brand-name">Gr8ful Dev</span><span class="brand-subtitle">Mark Richards · software engineer</span></span></a><span>Australian AI Compute Calculator</span><a class="contact" data-brand-contact href="https://www.gr8ful.dev/contact"><span>Talk to Mark</span> <svg class="icon"><use href="#i-arrow"/></svg></a><a href="/privacy/">Privacy</a></div></footer>
+
 
   <dialog id="details" aria-labelledby="detail-title">
     <div class="dialog-shell">
@@ -205,5 +180,3 @@
       <div id="detail-content"></div>
     </div>
   </dialog>
-</body>
-</html>

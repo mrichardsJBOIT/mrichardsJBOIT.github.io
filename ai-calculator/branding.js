@@ -23,8 +23,9 @@
   const brand = brands[key] || brands.trsolutions;
   document.documentElement.dataset.brand = key;
   document.title = `Australian AI Compute Calculator | ${brand.name}`;
-  document.querySelector('link[rel="icon"]').href = brand.icon;
-  document.querySelector('meta[name="theme-color"]').content = key === 'gr8ful' ? '#f4efe6' : '#f5efe7';
+
+  const theme = document.querySelector('meta[name="theme-color"]');
+  if (theme) theme.content = key === 'gr8ful' ? '#f4efe6' : '#f5efe7';
 
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-brand-home]').forEach(link => {
