@@ -24,7 +24,7 @@ I have a personal Outlook.com account that's about twenty years old. Over the la
 1. **Calendar invitations from Outlook Groups I never joined.** Blocking the sender stopped the emails. It didn't stop the events appearing on my calendar.
 2. **Inbox spam from people with plausible names and implausible addresses.** "Tori Cooper" writing from something like `qixavubote27@gmail.com`.
 
-This is a write-up of what I built to deal with both, what worked, and what I got wrong on the way.
+This is a write-up of what I built to deal with both, what worked, and what I got wrong on the way. The source code is available in the [Outlook Tools repository](https://github.com/duncan-claw/outlook-tools-public).
 
 ## Constraint: no language model reads the mail
 
