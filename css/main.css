@@ -10,7 +10,8 @@
   --color-ink:         #1f2a2e;   /* near-black teal-tinted text */
   --color-ink-soft:    #5a6a6f;   /* muted text */
   --color-teal:        #0f5c63;   /* primary — deep ocean teal */
-  --color-teal-bright: #1a8a90;   /* hover / links */
+  --color-teal-bright: #1a8a90;   /* hover / accents */
+  --color-link:        #12696f;   /* text links: 5.6:1 on sand, 4.8:1 on sand-deep */
   --color-clay:        #c46a3d;   /* accent — terracotta */
   --color-clay-bright: #e0844f;   /* accent hover */
   --color-line:        rgba(15, 92, 99, 0.16);
@@ -43,7 +44,7 @@ body {
   background-attachment: fixed;
 }
 img { max-width: 100%; height: auto; }
-a { color: var(--color-teal-bright); text-decoration: none; }
+a { color: var(--color-link); text-decoration: none; }
 a:hover { color: var(--color-clay); text-decoration: underline; }
 :focus-visible { outline: 3px solid var(--color-clay-bright); outline-offset: 2px; }
 
@@ -376,7 +377,7 @@ code, pre {
 .post-content p { margin: 0 0 1.25rem; }
 .post-content h2 { margin: 2rem 0 1rem; }
 .post-content h3 { margin: 1.6rem 0 0.7rem; }
-.post-content a { color: var(--color-teal-bright); text-decoration: underline; text-underline-offset: 3px; }
+.post-content a { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; }
 .post-content a:hover { color: var(--color-clay); }
 .post-content img {
   border-radius: 10px;
@@ -699,7 +700,7 @@ code, pre {
   font-size: 0.92rem;
   color: var(--lab-ink-soft);
 }
-.lab-toc a { color: var(--color-teal-bright); text-decoration: none; font-weight: 500; }
+.lab-toc a { color: var(--color-link); text-decoration: none; font-weight: 500; }
 .lab-toc a:hover { color: var(--color-clay); text-decoration: underline; }
 
 .lab section { padding: clamp(2.75rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--lab-rule); }
