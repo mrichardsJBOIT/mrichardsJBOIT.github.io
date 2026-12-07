@@ -12,59 +12,59 @@ description: Selected projects from Mark Richards (Gr8ful Dev)
       {% for project in site.data.projects %}
       <article class="card">
         <div class="card-body">
-          <h3>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
+          <h3>{% if project.url %}<a href="{{ project.url }}"{% assign project_url_prefix = project.url | slice: 0, 8 %}{% if project_url_prefix == 'https://' %} target="_blank" rel="noopener"{% endif %}>{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
           <p>{{ project.description }}</p>
           <span class="card-meta">{{ project.tag }}</span>
         </div>
       </article>
       {% endfor %}
     </div>
-    <p class="back-home">More on my day-to-day over at <a href="{{ site.author.business }}" rel="me">TR Solutions</a> — and I'm always up for a chat via the <a href="/contact">contact page</a>.</p>
+    <p class="back-home">More on my day-to-day over at <a href="{{ site.author.business }}" target="_blank" rel="me noopener">TR Solutions</a> — and I'm always up for a chat via the <a href="/contact">contact page</a>.</p>
   </div>
 </section>
 
 <section class="section section-alt"><div class="container"><h2>Ventures &amp; experiments</h2>
 <p class="section-sub">A few things I’m building outside client work, and where each one is at.</p>
 <div class="card-grid"><article class="card"><div class="card-body"><span class="card-meta">Live guide</span><h3>AceCarnosine</h3>
-<p>An Australian guide to <a href="https://shop.lactigo.com/en-AU/category/shop-all/0ZGan0000002eNxGAI?refcode=AceCarnosine" rel="sponsored">LactiGo</a> topical carnosine gel, with product options and where to buy. <small>(Affiliate link)</small></p>
-<a href="https://acecarnosine.com/">Visit the guide →</a></div></article>
+<p>An Australian guide to <a href="https://shop.lactigo.com/en-AU/category/shop-all/0ZGan0000002eNxGAI?refcode=AceCarnosine" target="_blank" rel="sponsored noopener">LactiGo</a> topical carnosine gel, with product options and where to buy. <small>(Affiliate link)</small></p>
+<a href="https://acecarnosine.com/" target="_blank" rel="noopener">Visit the guide →</a></div></article>
 <article class="card"><div class="card-body"><span class="card-meta">Live side project</span><h3>Jokes in Base 13</h3>
 <p>A small corner of the internet for humour of the numerically adventurous kind.</p>
-<a href="https://jokesinbase13.com/">Read the first joke →</a></div></article>
+<a href="https://jokesinbase13.com/" target="_blank" rel="noopener">Read the first joke →</a></div></article>
 </div></div></section>
 <section class="section"><div class="container"><h2>In development</h2>
 <p class="section-sub">These projects have holding pages, not finished products. Follow a link for the current description.</p>
 <div class="card-grid"><article class="card"><div class="card-body"><h3>AI & developer tools</h3>
 <p>Practical AI tools, adoption guidance and API ideas.</p>
-<ul><li><a href="https://brolga.ai/">brolga.ai</a> — Practical AI experiments</li>
-<li><a href="https://tryai.guru/">tryai.guru</a> — Hands-on AI guidance</li>
-<li><a href="https://tryai.rest/">tryai.rest</a> — Try AI developer companion</li>
-<li><a href="https://onshoreai.guru/">onshoreai.guru</a> — Sovereign AI guidance</li>
-<li><a href="https://onshoreai.rest/">onshoreai.rest</a> — Onshore AI API concept</li>
-<li><a href="https://sovereignai.rest/">sovereignai.rest</a> — Reference for sovereignty-focused APIs</li>
+<ul><li><a href="https://brolga.ai/" target="_blank" rel="noopener">brolga.ai</a> — Practical AI experiments</li>
+<li><a href="https://tryai.guru/" target="_blank" rel="noopener">tryai.guru</a> — Hands-on AI guidance</li>
+<li><a href="https://tryai.rest/" target="_blank" rel="noopener">tryai.rest</a> — Try AI developer companion</li>
+<li><a href="https://onshoreai.guru/" target="_blank" rel="noopener">onshoreai.guru</a> — Sovereign AI guidance</li>
+<li><a href="https://onshoreai.rest/" target="_blank" rel="noopener">onshoreai.rest</a> — Onshore AI API concept</li>
+<li><a href="https://sovereignai.rest/" target="_blank" rel="noopener">sovereignai.rest</a> — Reference for sovereignty-focused APIs</li>
 </ul>
 </div></article>
 <article class="card"><div class="card-body"><h3>Community & learning</h3>
 <p>Early ideas for sharing knowledge, live experiences and practical learning.</p>
-<ul><li><a href="https://ampshared.com/">ampshared.com</a> — Community-powered sharing</li>
-<li><a href="https://ampshared.life/">ampshared.life</a> — Everyday sharing and local knowledge</li>
-<li><a href="https://ampshared.live/">ampshared.live</a> — Live experiences and events</li>
-<li><a href="https://edenedu.live/">edenedu.live</a> — Learning experiences in development</li>
-<li><a href="https://surfcoastaiusergroup.org/">surfcoastaiusergroup.org</a> — Surf Coast AI User Group</li>
+<ul><li><a href="https://ampshared.com/" target="_blank" rel="noopener">ampshared.com</a> — Community-powered sharing</li>
+<li><a href="https://ampshared.life/" target="_blank" rel="noopener">ampshared.life</a> — Everyday sharing and local knowledge</li>
+<li><a href="https://ampshared.live/" target="_blank" rel="noopener">ampshared.live</a> — Live experiences and events</li>
+<li><a href="https://edenedu.live/" target="_blank" rel="noopener">edenedu.live</a> — Learning experiences in development</li>
+<li><a href="https://surfcoastaiusergroup.org/" target="_blank" rel="noopener">surfcoastaiusergroup.org</a> — Surf Coast AI User Group</li>
 </ul>
 </div></article>
 <article class="card"><div class="card-body"><h3>Fitness, lifestyle & media</h3>
 <p>Early projects in fitness, products and coastal tech culture.</p>
-<ul><li><a href="https://earthcore.fit/">earthcore.fit</a> — Practical fitness</li>
-<li><a href="https://earthcore.live/">earthcore.live</a> — EarthCore sessions and events</li>
-<li><a href="https://earthcore.store/">earthcore.store</a> — EarthCore product concept</li>
-<li><a href="https://earthwave.online/">earthwave.online</a> — Technology and coastal culture</li>
+<ul><li><a href="https://earthcore.fit/" target="_blank" rel="noopener">earthcore.fit</a> — Practical fitness</li>
+<li><a href="https://earthcore.live/" target="_blank" rel="noopener">earthcore.live</a> — EarthCore sessions and events</li>
+<li><a href="https://earthcore.store/" target="_blank" rel="noopener">earthcore.store</a> — EarthCore product concept</li>
+<li><a href="https://earthwave.online/" target="_blank" rel="noopener">earthwave.online</a> — Technology and coastal culture</li>
 </ul>
 </div></article>
 <article class="card"><div class="card-body"><h3>Early concepts</h3>
 <p>A buying-information project and an idea still taking shape.</p>
-<ul><li><a href="https://askcarnosine.com/">askcarnosine.com</a> — Placeholder for AskCarnosine; the separate AceCarnosine guide is live</li>
-<li><a href="https://oshcly.com/">oshcly.com</a> — Early-stage project</li>
+<ul><li><a href="https://askcarnosine.com/" target="_blank" rel="noopener">askcarnosine.com</a> — Placeholder for AskCarnosine; the separate AceCarnosine guide is live</li>
+<li><a href="https://oshcly.com/" target="_blank" rel="noopener">oshcly.com</a> — Early-stage project</li>
 </ul>
 </div></article>
 </div><h2>Work with me</h2>
