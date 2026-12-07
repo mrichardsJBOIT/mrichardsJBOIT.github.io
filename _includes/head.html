@@ -11,6 +11,29 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   {% feed_meta %}
   {% seo %}
+  {% if page.url == '/' or page.url == '/contact/' %}
+  {% assign location = site.author.location %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": {{ site.url | append: "/#mark-richards" | jsonify }},
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ site.url | append: "/" | jsonify }},
+    "jobTitle": "Software engineer",
+    "workLocation": {
+      "@type": "Place",
+      "name": {{ location.name | jsonify }},
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": {{ location.region | jsonify }},
+        "addressCountry": {{ location.country | jsonify }}
+      }
+    },
+    "sameAs": {{ site.social.links | jsonify }}
+  }
+  </script>
+  {% endif %}
 
   <!-- Fonts: Fraunces (display serif) + Sora (humanist sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

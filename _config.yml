@@ -3,11 +3,13 @@
 
 title: Gr8ful Dev
 tagline: Mark Richards — software engineer
+lang: en-AU
+locale: en_AU
 email: mark@gr8ful.dev
 description: >-
   The personal site and blog of Mark Richards (Gr8ful Dev) — software engineer,
   Rails and DOOH platform work, AI tooling experiments, and the occasional
-  thought on perseverance.
+  thought on perseverance. Based on Victoria’s Surf Coast, Australia.
 url: "https://www.gr8ful.dev"
 baseurl: ""
 
@@ -24,6 +26,10 @@ author:
   linkedin: gr8fuldev
   email: mark@gr8ful.dev
   business: https://trsolutions.dev
+  location:
+    name: Surf Coast
+    region: Victoria
+    country: AU
 
 # Build settings
 permalink: /:year/:month/:day/:title.html
