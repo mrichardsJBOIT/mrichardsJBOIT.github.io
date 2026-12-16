@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+# {{ site.title }}
+
+> {{ site.description | strip_newlines | strip }}
+
+Mark Richards is a software engineer on Victoria’s Surf Coast, Australia. Contact: {{ site.email }}. His consultancy is TR Solutions ({{ site.author.business }}).
+
+## Pages
+
+- [Home]({{ site.url }}/): {{ site.tagline }}
+- [Projects]({{ site.url }}/projects/): selected projects, ventures and experiments
+- [Work with me]({{ site.url }}/contact/): Ruby on Rails, digital out-of-home platforms and applied AI
+- [Australian AI Compute Calculator]({{ site.url }}/ai-calculator/): compare Australian AI hosting and model API costs
+- [Blog]({{ site.url }}/blog/): writing from Mark Richards
+
+## Blog posts
+{% for post in site.posts %}
+- [{{ post.title | strip }}]({{ site.url }}{{ post.url }}){% if post.description %}: {{ post.description | strip_newlines | strip }}{% endif %}{% endfor %}
+
+## Optional
+
+- [TR Solutions]({{ site.author.business }}/llms.txt): Mark’s consultancy
+- [Privacy]({{ site.url }}/privacy/): cookie-free website analytics
