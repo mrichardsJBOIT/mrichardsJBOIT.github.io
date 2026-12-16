@@ -9,6 +9,8 @@ sitemap: false
 
 Mark Richards is a software engineer on Victoria’s Surf Coast, Australia. Contact: {{ site.email }}. His consultancy is TR Solutions ({{ site.author.business }}).
 
+Every page has a Markdown version: replace `.html` with `.md`, or add `index.md` to a URL ending in `/`.
+
 ## Pages
 
 - [Home]({{ site.url }}/): {{ site.tagline }}

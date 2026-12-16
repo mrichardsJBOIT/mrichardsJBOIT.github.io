@@ -1,0 +1,7 @@
+{
+  "name": "gr8ful-agent-markdown",
+  "private": true,
+  "type": "module",
+  "description": "Writes a Markdown copy of each built page for AI agents (see README.md).",
+  "dependencies": { "node-html-markdown": "2.0.0", "node-html-parser": "6.1.13" }
+}

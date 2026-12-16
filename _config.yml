@@ -59,3 +59,10 @@ exclude:
   - fonts
   - tests
   - docs
+  - tools
+  - package.json
+  - package-lock.json
+  - node_modules
+
+# Generated Markdown copies for AI agents are static files, not pages.
+require_front_matter: true

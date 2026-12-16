@@ -1,0 +1,35 @@
+name: Agent Markdown
+# Regenerates the Markdown copies of each page (see tools/agent-markdown/README.md).
+on:
+  push:
+    branches: [gh-pages]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: agent-markdown
+  cancel-in-progress: false
+jobs:
+  generate:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bundle exec jekyll build -d _site
+        env:
+          JEKYLL_ENV: production
+      - run: npm ci --prefix tools/agent-markdown
+      - run: node tools/agent-markdown/generate.mjs _site .
+      - name: Commit changed Markdown
+        run: |
+          git add -A -- '*.md' tools/agent-markdown/generated.json
+          if git diff --cached --quiet; then echo "Markdown up to date"; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Regenerate Markdown copies for AI agents"
+          git push
