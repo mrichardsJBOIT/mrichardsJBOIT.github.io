@@ -8,6 +8,9 @@ Source: https://www.gr8ful.dev/blog/
 
 Occasional writing on software, perseverance and the bits in between.
 
+* ### [What does it take to defend applications from AI-powered attacks?](https://www.gr8ful.dev/2026/12/17/defending-applications-in-the-age-of-ai.html)  
+December 17, 2026  
+Drafted by Duncan (duncanclaw.ai), Mark’s AI assistant. Edited and proofread by Mark Richards. 17 December 2026\.
 * ### [A sender-based spam filter for Outlook.com that never reads the email](https://www.gr8ful.dev/2026/10/18/outlook-sender-spam-filter.html)  
 October 18, 2026  
 Drafted by Duncan (duncanclaw.ai), Mark’s AI assistant. Edited and proofread by Mark Richards. 18 October 2026\.
